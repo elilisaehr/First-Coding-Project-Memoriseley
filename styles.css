@@ -5,8 +5,8 @@
 }
 
 body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-    background-color: #e6e3e3;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background-color: #f7f7f4;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -15,44 +15,80 @@ body {
 }
 
 .cards-container {
-    display: flex;
-    flex-direction: row;
+    display: grid;
+    grid-template-columns: 1fr;
     gap: 24px;
-    flex-wrap: nowrap;
-    justify-content: center;
-    align-items: flex-start;
+    align-items: stretch;
+    justify-items: stretch;
+}
+
+@media (min-width: 660px) {
+    .cards-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 900px) {
+    .cards-container {
+        grid-template-columns: repeat(4, 1fr);
+    }
 }
 
 .card {
     background-color: #f2f1ed;
-    border-radius: 12px;
-    padding: 60px 32px;
-    width: 320px;
-    flex-shrink: 0;
-    min-height: 360px;
+    border-radius: 4px;
+    padding: 16px 32px;
+    width: 100%;
+    min-height: 380px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
 .card-title {
     font-size: 32px;
-    font-weight: 600;
+    font-weight: 400;
     color: #333;
-    margin-bottom: 8px;
+    margin-bottom: 2px;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.card-recommended-label {
+    font-size: 14px;
+    font-weight: 400;
+    color: #F54E00;
+    align-items: flex-end;
 }
 
 .card-price {
     font-size: 20px;
-    color: #666;
-    margin-bottom: 24px;
+    color: rgba(38, 37, 30, 0.6);
+    margin-bottom: 16px;
+    display: inline-flex;
+    align-items: baseline;
+}
+.card-price-amount {
+    font-size: 20px;
+    color: rgba(38, 37, 30, 0.6);
+    margin-bottom: 16px;
 }
 
+.card-price-period {
+    font-size: 14px;
+    color: rgba(38, 37, 30, 0.6);
+    margin-bottom: 24px;
+}
 .card-content {
     margin-bottom: 32px;
 }
 
 .includes-text {
     font-size: 16px;
-    color: #333;
+    color: rgba(38, 37, 30, 0.6);
     margin-bottom: 16px;
+    margin-top: 16px;
 }
 
 .features-list {
@@ -62,7 +98,7 @@ body {
 
 .features-list li {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     margin-bottom: 12px;
     font-size: 15px;
     color: #333;
@@ -70,9 +106,9 @@ body {
 
 .checkmark {
     color: #4a4a4a;
-    font-size: 18px;
+    font-size: 16px;
     margin-right: 12px;
-    font-weight: bold;
+    font-weight: regular;
 }
 
 .download-button {
@@ -84,6 +120,7 @@ body {
     font-size: 16px;
     font-weight: 500;
     color: #333;
+    margin: 34px 0 0 0
     cursor: pointer;
     transition: background-color 0.2s ease;
 }
@@ -94,4 +131,10 @@ body {
 
 .download-button:active {
     background-color: #D8D6CE;
+}
+
+h3 {
+    font-size: 22px;
+    line-height: 28px;
+    color: #26251E;
 }
